@@ -1,0 +1,26 @@
+# Naldo Download Mais Rápido
+
+![Logotipo](naldo_banner.png)
+
+## Versão 1.6 Beta
+
+Acelerador e gerenciador de downloads para Linux.
+
+### Recursos
+- Até 16 conexões simultâneas por download.
+- Pausar e continuar downloads.
+- Cronômetro de tempo total.
+- Registro de velocidade média e máxima.
+- Barra de progresso.
+- Limpeza do histórico.
+- Interface compacta.
+
+### Dependências no Fedora
+
+sudo dnf install aria2 python3-tkinter python3-pillow
+
+### Executar
+
+python3 naldo_download_manager.py
+
+Desenvolvido por Naldo Silva - 2026.
