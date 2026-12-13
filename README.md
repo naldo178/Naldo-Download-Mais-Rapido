@@ -2,7 +2,7 @@
 
 ![Logotipo](naldo_banner.png)
 
-## Versão 1.6 Beta
+## Versão 1.7 Beta
 
 Acelerador e gerenciador de downloads para Linux.
 
@@ -32,3 +32,12 @@ Aplicativo gratuito desenvolvido por Naldo Silva.
 Doacoes voluntarias via Pix:
 
 ebbd9a11-7173-408f-901e-5b467f0c8412
+
+
+## Atualizacao 1.7 Beta
+- Nova area de suporte e melhorias.
+- Copiar e-mail de contato.
+- Relatar erros e enviar sugestoes.
+- Doacoes via Pix preservadas.
+
+Contato: josinaldosilva178@gmail.com

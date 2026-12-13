@@ -26,7 +26,7 @@ def size(n):
 def duration(n):
     n=int(n); return f'{n//3600:02d}:{n//60%60:02d}:{n%60:02d}'
 
-root=tk.Tk(); root.title('Naldo Download Mais Rápido 1.6 Beta'); root.geometry('800x620'); root.minsize(800,500); root.configure(bg='#10232d')
+root=tk.Tk(); root.title('Naldo Download Mais Rápido 1.7 Beta'); root.geometry('800x620'); root.minsize(800,500); root.configure(bg='#10232d')
 if not shutil.which('aria2c'):
     messagebox.showerror('Dependência','Instale aria2: sudo dnf install aria2'); root.destroy(); raise SystemExit(1)
 secret=secrets.token_hex(32)
@@ -53,7 +53,7 @@ try:
     tk.Label(main, image=banner, bg='#10232d', borderwidth=0, highlightthickness=0).pack(anchor='center', pady=(0,5))
 except (tk.TclError, OSError):
     label(main,'NALDO DOWNLOAD MAIS RÁPIDO',font=('Sans',19,'bold')).pack(anchor='w')
-label(main,'Acelerador e gerenciador de downloads • 1.6 Beta').pack(anchor='w',pady=(0,12))
+label(main,'Acelerador e gerenciador de downloads • 1.7 Beta').pack(anchor='w',pady=(0,12))
 url=tk.StringVar(); folder=tk.StringVar(value=str(HOME/'Downloads')); connections=tk.StringVar(value='16'); status=tk.StringVar(value='Iniciando motor de downloads...'); detail=tk.StringVar(value='Selecione um download.'); speed_info=tk.StringVar(value='Velocidade: —    Restante: —'); progress_text=tk.StringVar(value='Progresso: 0.0%'); progress=tk.DoubleVar()
 line=tk.Frame(main,bg='#10232d'); line.pack(fill='x',pady=4)
 label(line,'Link:').pack(side='left'); entry=ttk.Entry(line,textvariable=url); entry.pack(side='left',fill='x',expand=True,padx=8)
@@ -542,6 +542,128 @@ def donate_pix():
 
     ttk.Button(win, text="Fechar",
         command=win.destroy).pack()
+
+    def _naldo_adicionar_suporte(janela):
+        import tkinter as tk
+        from tkinter import ttk, messagebox
+        import webbrowser
+        import urllib.parse
+        import platform
+
+        email = "josinaldosilva178@gmail.com"
+
+        if getattr(janela, "_naldo_suporte", False):
+            return
+
+        filhos = janela.winfo_children()
+
+        if any(c.winfo_manager() == "grid" for c in filhos):
+            messagebox.showwarning(
+                "Suporte", "Layout precisa de ajuste individual.",
+                parent=janela
+            )
+            return
+
+        janela._naldo_suporte = True
+        fundo = janela.cget("bg")
+        verde = "#39d3ae"
+
+        fechar = next(
+            (c for c in filhos
+             if isinstance(c, (tk.Button, ttk.Button))
+             and str(c.cget("text")).lower().strip() == "fechar"
+             and c.winfo_manager() == "pack"),
+            None
+        )
+
+        painel = tk.Frame(janela, bg=fundo)
+
+        opcoes = dict(fill="x", padx=28, pady=6)
+
+        if fechar is not None:
+            opcoes["before"] = fechar
+
+        painel.pack(**opcoes)
+
+        tk.Frame(
+            painel, bg="#394b58", height=1
+        ).pack(fill="x", pady=5)
+
+        tk.Label(
+            painel, text="Suporte e melhorias",
+            font=("Sans", 15, "bold"),
+            bg=fundo, fg=verde
+        ).pack(pady=4)
+
+        tk.Label(
+            painel,
+            text="Encontrou algum erro ou tem uma sugestão?\n"
+                 "Ajude a melhorar nossos aplicativos.",
+            bg=fundo, fg="white",
+            font=("Sans", 10),
+            wraplength=350
+        ).pack(pady=4)
+
+        tk.Label(
+            painel, text=email,
+            bg=fundo, fg="#8dd9ff",
+            font=("Sans", 10, "bold")
+        ).pack(pady=4)
+
+        def copiar():
+            janela.clipboard_clear()
+            janela.clipboard_append(email)
+            janela.update_idletasks()
+            aviso.config(text="E-mail copiado!")
+
+        def enviar():
+            assunto = "Suporte - " + 'Naldo Download Mais Rápido' + " " + '1.7 Beta'
+
+            corpo = (
+                "Olá, Naldo!\n\n"
+                "Aplicativo: " + 'Naldo Download Mais Rápido' + "\n"
+                "Versão: " + '1.7 Beta' + "\n"
+                "Sistema: " + platform.system() + "\n\n"
+                "Descrição do erro:\n\n"
+                "Sugestão de melhoria:\n\n"
+            )
+
+            link = "mailto:" + email + "?" + urllib.parse.urlencode(
+                {"subject": assunto, "body": corpo},
+                quote_via=urllib.parse.quote
+            )
+
+            if not webbrowser.open(link):
+                messagebox.showinfo(
+                    "Contato", email, parent=janela
+                )
+
+        tk.Button(
+            painel, text="Copiar e-mail",
+            command=copiar, bg="#dadbd5",
+            fg="#161616", font=("Sans", 10, "bold"),
+            cursor="hand2"
+        ).pack(fill="x", pady=3, ipady=4)
+
+        tk.Button(
+            painel, text="Relatar erros ou sugerir melhorias",
+            command=enviar, bg="#dadbd5",
+            fg="#161616", font=("Sans", 10, "bold"),
+            cursor="hand2"
+        ).pack(fill="x", pady=3, ipady=4)
+
+        aviso = tk.Label(
+            painel, text="Sua opinião é importante!",
+            bg=fundo, fg=verde, font=("Sans", 9)
+        )
+        aviso.pack(pady=4)
+
+        janela.update_idletasks()
+        largura = max(janela.winfo_width(), janela.winfo_reqwidth())
+        altura = max(janela.winfo_height(), janela.winfo_reqheight())
+        janela.geometry(f"{largura}x{altura}")
+
+    _naldo_adicionar_suporte(win)
 
 
 ttk.Button(
