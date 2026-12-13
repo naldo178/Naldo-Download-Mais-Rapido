@@ -472,6 +472,112 @@ def bloquear_tamanho():
 
 root.after(600, bloquear_tamanho)
 
+def donate_pix():
+    win = tk.Toplevel(root)
+    win.title("Apoie este projeto")
+    win.geometry("440x550")
+    win.configure(bg="#111827")
+    win.resizable(False, False)
+
+    key = 'ebbd9a11-7173-408f-901e-5b467f0c8412'
+    pix = '00020126580014br.gov.bcb.pix0136ebbd9a11-7173-408f-901e-5b467f0c84125204000053039865802BR5918JOSINALDO DA SILVA6015FRANCO DA ROCHA62070503***63049F45'
+
+    def copy(value):
+        win.clipboard_clear()
+        win.clipboard_append(value)
+        win.update()
+        status.config(text="Copiado com sucesso!")
+
+    tk.Label(win, text="Apoie este projeto",
+        font=("Sans", 21, "bold"),
+        bg="#111827", fg="#34d399").pack(pady=15)
+
+    tk.Label(win,
+        text="Gostou do Naldo Download Mais Rápido?\n"
+             "Apoie o desenvolvimento com\n"
+             "uma doacao de qualquer valor.",
+        font=("Sans", 12),
+        bg="#111827", fg="white").pack(pady=8)
+
+    try:
+        import qrcode
+        qr = qrcode.QRCode(box_size=4, border=4)
+        qr.add_data(pix)
+        qr.make(fit=True)
+        matrix = qr.get_matrix()
+        size = len(matrix) * 4
+        img = tk.PhotoImage(width=size, height=size)
+        img.put("white", to=(0, 0, size, size))
+
+        for y, line in enumerate(matrix):
+            for x, dark in enumerate(line):
+                if dark:
+                    img.put("black", to=(
+                        x*4, y*4, x*4+4, y*4+4))
+
+        picture = tk.Label(win, image=img,
+                           bg="#111827")
+        picture.image = img
+        picture.pack(pady=8)
+    except Exception:
+        tk.Label(win, text="Doacao via Pix",
+            bg="#111827", fg="white").pack()
+
+    tk.Label(win, text="Josinaldo da Silva",
+        bg="#111827", fg="white",
+        font=("Sans", 12, "bold")).pack(pady=4)
+
+    ttk.Button(win, text="Copiar chave Pix",
+        command=lambda: copy(key)).pack(
+        fill="x", padx=30, pady=4)
+
+    ttk.Button(win, text="Pix Copia e Cola",
+        command=lambda: copy(pix)).pack(
+        fill="x", padx=30, pady=4)
+
+    status = tk.Label(win,
+        text="Obrigado pelo seu apoio!",
+        bg="#111827", fg="#34d399")
+    status.pack(pady=8)
+
+    ttk.Button(win, text="Fechar",
+        command=win.destroy).pack()
+
+
+ttk.Button(
+    main,
+    text="Apoie este projeto - Pix",
+    command=donate_pix
+).pack(anchor="center", pady=3)
+
+
+
+def botao_coracao_pix():
+    botao = tk.Button(
+        main,
+        text="♥",
+        font=("Sans", 18, "bold"),
+        fg="#ff4545",
+        bg="#263944",
+        activeforeground="#ff4545",
+        activebackground="#374955",
+        relief="solid",
+        bd=1,
+        cursor="hand2",
+        command=donate_pix
+    )
+    botao.place(
+        relx=1.0,
+        x=-5,
+        y=5,
+        anchor="ne",
+        width=34,
+        height=34
+    )
+    botao.lift()
+
+root.after(1200, botao_coracao_pix)
+
 try: root.mainloop()
 finally:
     if engine.poll() is None:

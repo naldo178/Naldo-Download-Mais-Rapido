@@ -24,3 +24,11 @@ sudo dnf install aria2 python3-tkinter python3-pillow
 python3 naldo_download_manager.py
 
 Desenvolvido por Naldo Silva - 2026.
+
+## Apoie este projeto
+
+Aplicativo gratuito desenvolvido por Naldo Silva.
+
+Doacoes voluntarias via Pix:
+
+ebbd9a11-7173-408f-901e-5b467f0c8412
